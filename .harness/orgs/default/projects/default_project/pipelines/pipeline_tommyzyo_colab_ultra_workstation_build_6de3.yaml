@@ -1,0 +1,28 @@
+pipeline:
+  id: pipeline_tommyzyo_colab_ultra_workstation_build_6de3
+  name: pipeline_tommyzyo_colab_ultra_workstation_build_6de3
+  stages:
+    - name: Syntax Check
+      id: syntax_check
+      runtime: cloud
+      platform:
+        os: linux
+        arch: amd64
+      clone:
+        enabled: true
+      cache:
+        enabled: true
+      steps:
+        - name: Check Python Syntax
+          id: check_python_syntax
+          run:
+            shell: bash
+            env:
+              CI: "true"
+            script: |-
+              python3 --version
+              echo "Checking Python syntax in scripts/ and templates/ directories..."
+              python3 -m compileall -q scripts/ templates/
+              echo "Python syntax check completed successfully."
+  tags:
+    onboarding: "true"
